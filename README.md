@@ -36,30 +36,22 @@ The app expires after 7 days with a free Apple ID; install it again to renew it.
 
 ### Steps
 
-#### 1. Create the Xcode project
-1. Open Xcode → **File › New › Project…** → **iOS › App** → Next.
-2. Product Name: `DecibelMeter` · Interface: **SwiftUI** · Language: **Swift** · Testing/Storage: none. Save it anywhere.
-3. In the left sidebar, delete the generated `ContentView.swift` and `DecibelMeterApp.swift` (choose *Move to Trash*).
-4. Drag the three `.swift` files from this folder into the sidebar. Tick **Copy items if needed** and make sure the `DecibelMeter` target is ticked.
+#### 1. Open the project
+1. In Xcode's welcome window choose **Clone Git Repository…** (or **Integrate › Clone…** in the menu bar).
+2. Paste `https://github.com/ArashAmiriDev/DecibelMeter.git`, click **Clone** and pick a folder.
+3. If Xcode doesn't open the project by itself, open `DecibelMeter.xcodeproj` from that folder.
 
-#### 2. Add the microphone permission text (required, or the app crashes on Start)
-1. Click the blue project icon at the top of the sidebar → select the **DecibelMeter** target → **Info** tab.
-2. Hover any row, click **+**, and add:
-   - Key: `Privacy - Microphone Usage Description` (`NSMicrophoneUsageDescription`)
-   - Value: `Measures how loud the crowd is.`
-3. Optional, for stage use: on the **General** tab, under *Deployment Info*, untick **Landscape Left/Right** so it stays upright.
-
-#### 3. Sign it with your Apple ID
-1. Still on the target, open **Signing & Capabilities**.
+#### 2. Sign it with your Apple ID
+1. Click the blue **DecibelMeter** icon at the top of the sidebar, select the **DecibelMeter** target, then open **Signing & Capabilities**.
 2. Tick **Automatically manage signing**, click **Team › Add an Account…**, and sign in with your Apple ID. Pick your "(Personal Team)".
 3. If Xcode complains the bundle identifier is taken, change it to something unique, e.g. `com.yourname.decibelmeter`.
 
-#### 4. Prepare the iPhone
+#### 3. Prepare the iPhone
 1. Plug the iPhone into the Mac, unlock it, and tap **Trust** when asked.
 2. On the iPhone: **Settings › Privacy & Security › Developer Mode** → on. The phone restarts; confirm when it comes back.
    (The Developer Mode switch only appears after the phone has been connected to Xcode once.)
 
-#### 5. Run it
+#### 4. Run it
 1. At the top of Xcode, pick your iPhone as the run destination (instead of a simulator).
 2. Press **▶ Run** (⌘R).
 3. The first time, the iPhone may say *"Untrusted Developer"*. Go to **Settings › General › VPN & Device Management**, tap your Apple ID, then **Trust**. Press Run again.
