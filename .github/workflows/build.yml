@@ -1,0 +1,42 @@
+name: Build iPhone app
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compile for iPhone (unsigned)
+        run: |
+          xcodebuild build \
+            -project DecibelMeter.xcodeproj \
+            -scheme DecibelMeter \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package as .ipa
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/DecibelMeter.app Payload/
+          zip -qry DecibelMeter-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DecibelMeter-unsigned
+          path: DecibelMeter-unsigned.ipa
+          if-no-files-found: error
